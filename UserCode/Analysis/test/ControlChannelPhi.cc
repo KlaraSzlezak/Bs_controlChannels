@@ -257,6 +257,15 @@ std::vector<std::vector<const reco::Candidate*>> ControlChannelPhi::bFamilyTree(
                   hBssPt -> Fill (lineage.back()->pt());
                   hBss_Eta_Pt -> Fill (lineage.back()->eta(), lineage.back()->pt());
 
+                  if (lineage.size() > 1){
+                    // parent (another B meson) of the Bs0 ( phi gamma ), if there is any
+                    hBsParents -> Fill ( lineage.at( lineage.size() -2 ) ->pdgId() );
+                  }else{
+                    hBsParents -> Fill( 506.); // quarks and gluons, if there is no B parent
+                  }
+                  hBsAncestor -> Fill ( lineage.at(0)->pdgId() );
+
+
                   for( size_t i = 0; i < lineage.back()->numberOfDaughters(); ++i ){
                     
                     if(lineage.back()-> daughter(i) ->pdgId()  == 333){ //phi
@@ -668,14 +677,14 @@ void ControlChannelPhi::analyze(
   //number of DECAYING (to somthing else) Bs compared to number of b quarks hadronizing into B mesons
   hBsToB -> Fill (nBs*1./tree.size());
   //the first B meson that was produced with the b quark, that would later be a part o Bs0 decaying into phi gamma 
-  hBsAncestor -> Fill(tree.at(0).at(0)->pdgId() );
+  //hBsAncestor -> Fill(tree.at(0).at(0)->pdgId() );
 
-  if (tree.at(0).size() > 1){
+  //if (tree.at(0).size() > 1){
     // parent (another B meson) of the Bs0 ( phi gamma ), if there is any
-    hBsParents -> Fill ( tree.at(0).at( tree.at(0).size() -2 ) ->pdgId() );
-  }else{
+  //  hBsParents -> Fill ( tree.at(0).at( tree.at(0).size() -2 ) ->pdgId() );
+  //}else{
     hBsParents -> Fill( 506.); // quarks and gluons, if there is no B parent
-  }
+  //}
 
   //number of b quarks that hadronized into B mesons
   hNinit -> Fill(tree.size());
@@ -849,7 +858,7 @@ void ControlChannelPhi::analyze(
     }
 
     //PHOTON MATHING //////////
-    if (reconstructWithCuts == true && recoPhoton != nullptr && lowestRphoton < 0.03 ) { //reconstructed and matched photons
+    if ( recoPhoton != nullptr && lowestRphoton < 0.03 ) { //reconstructed and matched photons
 
       //recoMatchedPhotons.push_back(static_cast<const reco::Photon*>(recoPhoton));
       hDecayGammaReco_Pt->Fill(recoPhoton->pt());
@@ -857,7 +866,7 @@ void ControlChannelPhi::analyze(
       hDecayGamma_RecoPt_GenPt->Fill(recoPhoton->pt(), genPhotons[0]->pt());
 
       //if( reconstructWithCuts == true && recoMatchedMu.size() == 2){
-      if( accepted == true && recoMatchedMu.size() == 2){
+      if( accepted == true && recoMatchedMu.size() == 2 && reconstructWithCuts == true){
 
         //histograms with additional cuts
         hCutsDecayGamma_RecoGenDeltaR -> Fill(lowestRphoton);

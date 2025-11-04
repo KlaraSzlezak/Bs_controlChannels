@@ -126,6 +126,10 @@ private:
   TH1D *h3Ddisp_mu;
   TH1D *h3DdispErr_mu;
   TH1D *h3DdispSignificance_mu;
+
+  TH1D* hZprofilePVs;
+  TH1D* hpTsumPVs;
+  TH1D* hpTsumMaxPV;
 };
 
 //constructor
@@ -189,6 +193,9 @@ void DataAnalysis::beginJob()
   h3DdispErr_mu = new TH1D("h3DdispErr_mu", "3D displacement error; Distance [cm]; Events", 2000, 0, 5);
   h3DdispSignificance_mu = new TH1D("h3DdispSignificance_mu", "3D displacement significance; Significance; Events", 2000, 0, 20);
   
+  hZprofilePVs = new TH1D("hZprofilePVs", "Z profile of primary vertices; Z [cm]; Events", 1000, -50, 50);
+  hpTsumPVs = new TH1D("hpTsumPVs", "Sum of pT of tracks associated to PVs; Sum p_{T} [GeV]; Events", 1000, 0, 1000);
+  hpTsumMaxPV = new TH1D("hpTsumMaxPV", "Sum of pT of tracks associated to the PV with the highest sum pT; Sum p_{T} [GeV]; Events", 1000, 0, 1000);
   cout << "HERE DataAnalysis::beginJob()" << endl;
 }
 
@@ -234,6 +241,10 @@ void DataAnalysis::endJob()
   h3DdispErr_mu -> Write();
   h3DdispSignificance_mu -> Write();
 
+  hZprofilePVs -> Write();
+  hpTsumPVs -> Write();
+  hpTsumMaxPV -> Write();
+
   myRootFile.Close();
 
   delete hpTMuons;
@@ -272,6 +283,9 @@ void DataAnalysis::endJob()
   delete h3DdispErr_mu;
   delete h3DdispSignificance_mu;
 
+  delete hZprofilePVs;
+  delete hpTsumPVs;
+  delete hpTsumMaxPV;
 
   cout << "HERE DataAnalysis::endJob()" << endl;
 }
@@ -308,6 +322,60 @@ void DataAnalysis::analyze(
 
   //if(recoPhotons == 0) return;
   hNoPV->Fill(recoVertices.size());
+
+  std::cout << std::endl;
+/*
+  std::vector<reco::Vertex> sortedPV = PVertices;
+  std::sort(sortedPV.begin(), sortedPV.end(),
+          [](const reco::Vertex& a, const reco::Vertex& b){
+              return a.z() < b.z();
+          });
+
+  for (auto it = sortedPV.begin(); it + 1 != sortedPV.end(); ++it){
+
+    hPVnVSPVnplus1 ->Fill(std::abs( (*it).z() - (*(it+1)).z() ));
+
+  }
+*/
+  std::cout << "Primary vertices reco: " << (recoVertices.size()!=0) << std::endl;
+  std::vector<double> ptSums;
+
+  for( const auto& vertex : recoVertices){
+    double pTsum = 0.;
+    
+    for( auto trackIter = vertex.tracks_begin(); trackIter != vertex.tracks_end(); ++trackIter ){
+      const reco::TrackBaseRef trackBaseRef = *trackIter;
+      pTsum += trackBaseRef->pt();
+      ptSums.push_back(pTsum);
+    }
+    
+  
+
+    hpTsumPVs -> Fill( pTsum );
+  
+    hZprofilePVs -> Fill( vertex.z() );
+
+    std::cout << vertex.position() << "   Number of tracks/tracks with weight>0.5:  "<< vertex.tracksSize() << "/"<< vertex.nTracks()
+              << "    tracks 4momenta:    " <<  vertex.p4()<< "    tracks pT:    " <<  vertex.p4().Pt() << "    inv mass: " << vertex.p4().M()
+              << "    sum of pT: " << pTsum << "  chi2: " << vertex.normalizedChi2() << "   is Valid: "<< vertex.isValid() << std::endl;
+    
+  }
+  /*
+  if(!ptSums.empty()){
+    std::sort(ptSums.begin(), ptSums.end(), std::greater<double>());
+    hpTsum1stPV -> Fill( ptSums[0]);
+    if(accepted) hpTsum1stPV_HLT -> Fill( ptSums[0]);
+  }
+  
+  if( ptSums.size() > 1 ){
+
+   hpTsum2ndPV -> Fill( ptSums[1]);
+    if(accepted) hpTsum2ndPV_HLT -> Fill( ptSums[1]);
+    
+  }
+  std::cout << std::endl;
+*/
+
 /*
   std::vector<double> eventPt2;
 
@@ -333,6 +401,7 @@ void DataAnalysis::analyze(
   //std::cout<< "1st PV pT^2: " << eventPt2[0] << std::endl;
   //std::cout << "Event pT^2: " << std::accumulate(eventPt2.begin(), eventPt2.end(), 0.0) << std::endl;
   */
+  if(!ptSums.empty()) hpTsumMaxPV -> Fill(*std::max_element(ptSums.begin(), ptSums.end()));
 
   cout << "//////////////////////////////////////////////////" << endl;
 

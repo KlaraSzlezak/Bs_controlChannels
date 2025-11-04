@@ -67,7 +67,7 @@ process.MessageLogger.suppressWarning  = cms.untracked.vstring('Geometry','After
 process.options = cms.untracked.PSet( wantSummary=cms.untracked.bool(False))
 
 process.analiza= cms.EDAnalyzer("ControlChannelPhi",
-  outHist = cms.string('rootOutputs/histos_PhiGamma_HLT.root'),
+  outHist = cms.string('histos_PhiGamma_MSc.root'),
   trg = cms.vstring('HLT_DoubleMu4_3_Bs_v15', 'HLT_DoubleMu4_3_LowMass_v1',
                     'HLT_DoubleMu4_LowMass_Displaced_v1',
                     'HLT_DoubleMu4_3_Photon4_BsToMMG_v1',

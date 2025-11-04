@@ -131,6 +131,17 @@ private:
   TH1D *hMuMuDeltaR_all;
   TH1D *hMuMuDeltaR_matched;
 
+  //Post Master - 1st task
+  TH1D *hPVnVSPVnplus1; 
+  TH1D *hpTsumPVs;
+  TH1D *hpTsum1stPV;
+  TH1D *hpTsum2ndPV;
+  TH1D *hpTsumPVs_HLT;
+  TH1D *hpTsum1stPV_HLT;
+  TH1D *hpTsum2ndPV_HLT;
+  TH1D *hZprofilePVs;
+  TH1D *hZprofilePVs_HLT;
+
 };
 
 //constructor
@@ -163,15 +174,15 @@ void PVdistance::beginJob()
 
   hPCAz_testSV = new TH1D("hPCAz_testSV", "|PCA-PV|_{z} calculated using Candidate::vertex() method; Distance [cm]; Events", 200, 0., 0.2);
   
-  hPCAz = new TH1D("hPCAz", "|PCA-PV|_{z}; Distance [cm]; Events", 20000, 0., 0.2);
-  hPCA = new TH1D("hPCA", "|PCA-PV|; Distance [cm]; Events", 20000, 0., 0.2);
+  hPCAz = new TH1D("hPCAz", "|PCA-PV|_{z}; Distance [cm]; Events", 1000, 0., 0.5);
+  hPCA = new TH1D("hPCA", "|PCA-PV|; Distance [cm]; Events", 1000, 0., 0.5);
   hPCA_T = new TH1D("hPCA_T", "|PCA-PV|_{T}; Distance [cm]; Events", 20000, 0., 0.2);
-  hPCAz_true = new TH1D("hPCAz_true", "|PCA-PV|_{z}; Distance [cm]; Events", 2000, 0., 0.02);
-  hPCA_true = new TH1D("hPCA_true", "|PCA-PV|; Distance [cm]; Events", 2000, 0., 0.02);
+  hPCAz_true = new TH1D("hPCAz_true", "|PCA-PV|_{z}; Distance [cm]; Events", 1000, 0., 0.5);
+  hPCA_true = new TH1D("hPCA_true", "|PCA-PV|; Distance [cm]; Events", 1000, 0., 0.5);
   hPCA_T_true = new TH1D("hPCA_T_true", "|PCA-PV|_{T}; Distance [cm]; Events", 2000, 0., 0.02);
 
   hPvSv = new TH1D("hPvSv", "|SV-PV|; Distance [cm]; Events", 400, 0.,4.);
-  hMuMu_vz = new TH1D("hMuMu_vz", "|delta vz|; Distance [cm]; Events", 25000, 0.,2.5);
+  hMuMu_vz = new TH1D("hMuMu_vz", "|delta vz|; Distance [cm]; Events",  50000, 0, 0.5);
   hMuMu_vz_allReco = new TH1D("hMuMu_vz_allReco", "|v_{\\mu^+, z}-v_{\\mu^-, z}|; Distance [cm]; Events", 250000, 0.,2.5);
 
   hPVequalToSV = new TH1D("hPVequalToSV", "Number of events where PV^{gen}=SV^{gen}; N_{PV}; Events", 3, -0.5, 2.5);
@@ -184,7 +195,7 @@ void PVdistance::beginJob()
   h_pGT_pMM_angle = new TH1D("h_pGT_pMM_angle", "cosine; cos(\\alpha); Events", 1000, -1, 1);
 
   //PRESELCTION
-  hVtxProbMuMu = new TH1D("hVtxProbMuMu", "Vtx prob of muons; Vtx prob; Events", 1000, 0., 1.);
+  hVtxProbMuMu = new TH1D("hVtxProbMuMu", "Vtx prob of muons; Probability; Events", 1000, 0., 1.);
   hVtxProbMuMuG = new TH1D("hVtxProbMuMuG", "Vtx prob of muons and photon; Vtx prob; Events", 100, 0., 1.);
 
   hRecoMuons_RecoPhotonDir_GenPhotonMag = new TH1D("hRecoMuons_RecoPhotonDir_GenPhotonMag", 
@@ -197,11 +208,24 @@ void PVdistance::beginJob()
     "Invariant mass of reco muons and gen photon; M_{inv} [GeV]; Counts", 600, 4, 7);
 
   h3Ddisp_mu = new TH1D("h3Ddisp_mu", "3D displacement; Distance [cm]; Events", 2000, 0, 5);
-  h3DdispErr_mu = new TH1D("h3DdispErr_mu", "3D displacement error; Distance [cm]; Events", 2000, 0, 5);
-  h3DdispSignificance_mu = new TH1D("h3DdispSignificance_mu", "3D displacement significance; Significance; Events", 6000, 0, 60);
+  h3DdispErr_mu = new TH1D("h3DdispErr_mu", "3D displacement error; Distance [cm]; Events", 1000, 0, 0.2);
+  h3DdispSignificance_mu = new TH1D("h3DdispSignificance_mu", "3D displacement significance; Significance; Events", 6000, 0, 120.);
 
   hMuMuDeltaR_all = new TH1D("hMuMuDeltaR_all", "DeltaR between all pairs of reco muons; #DeltaR; Events", 100, 0, 5);
   hMuMuDeltaR_matched = new TH1D("hMuMuDeltaR_matched", "DeltaR between matched muons; #DeltaR; Events", 250, 0, 0.5);
+
+  //Post Master - 1st task
+  hPVnVSPVnplus1 = new TH1D("PVnVSPVnplus1", "Distance between PV_n and PV_(n+1); Distance [cm]; Events", 1000, 0., 0.5);
+  hpTsumPVs = new TH1D("pTsumPVs", "Sum of pT of tracks associated to PVs (no HLT); #Sum pT [GeV]; Events", 1000, 0., 500.);
+  hpTsum1stPV = new TH1D("pTsum1stPV", "Sum of pT of tracks associated to 1st PV (no HLT); #Sum pT [GeV]; Events", 1000, 0., 500.);
+  hpTsum2ndPV = new TH1D("pTsum2ndPV", "Sum of pT of tracks associated to 2nd PV (no HLT); #Sum pT [GeV]; Events", 1000, 0., 500.);
+  
+  hpTsumPVs_HLT = new TH1D("pTsumPVs_HLT", "Sum of pT of tracks associated to PVs (with HLT); #Sum pT [GeV]; Events", 1000, 0., 500.);
+  hpTsum1stPV_HLT = new TH1D("pTsum1stPV_HLT", "Sum of pT of tracks associated to 1st PV (with HLT); #Sum pT [GeV]; Events", 1000, 0., 500.);
+  hpTsum2ndPV_HLT = new TH1D("pTsum2ndPV_HLT", "Sum of pT of tracks associated to 2nd PV (with HLT); #Sum pT [GeV]; Events", 1000, 0., 500.);
+  
+  hZprofilePVs = new TH1D("ZprofilePVs", "Z profile of PVs (no HLT); Z [cm]; Events", 6000, -300., 300.);
+  hZprofilePVs_HLT = new TH1D("ZprofilePVs_HLT", "Z profile of PVs (with HLT); Z [cm]; Events", 6000, -300., 300.);
 
   cout << "HERE PVdistance::beginJob()" << endl;
 }
@@ -245,6 +269,17 @@ void PVdistance::endJob()
   hMuMuDeltaR_all->Write();
   hMuMuDeltaR_matched->Write();
 
+  //Post Master - 1st task
+  hPVnVSPVnplus1 -> Write();
+  hpTsumPVs -> Write();
+  hpTsum1stPV -> Write();
+  hpTsum2ndPV -> Write();
+  hpTsumPVs_HLT -> Write();
+  hpTsum1stPV_HLT -> Write();
+  hpTsum2ndPV_HLT -> Write();
+  hZprofilePVs -> Write();
+  hZprofilePVs_HLT -> Write();
+
   myRootFile.Close();
 
   delete hPhiMass;
@@ -279,6 +314,17 @@ void PVdistance::endJob()
   delete hMuMuDeltaR_all;
   delete hMuMuDeltaR_matched;
 
+  //Post Master - 1st task
+  delete hPVnVSPVnplus1; 
+  delete hpTsumPVs;
+  delete hpTsum1stPV;;
+  delete hpTsum2ndPV;
+  delete hpTsumPVs_HLT;;
+  delete hpTsum1stPV_HLT;;
+  delete hpTsum2ndPV_HLT;
+  delete hZprofilePVs;
+  delete hZprofilePVs_HLT;
+
   cout << "HERE PVdistance::endJob()" << endl;
 }
 
@@ -303,6 +349,62 @@ void PVdistance::analyze(
   bool accepted = HLTdecision.checkTriggers(ev, true); //print = true
   //if(!accepted) return ;
 
+  ////////////////// PV /////////////////
+  const std::vector<reco::Vertex> & PVertices = ev.get(thePVToken);  
+  std::cout << std::endl;
+
+  std::vector<reco::Vertex> sortedPV = PVertices;
+  std::sort(sortedPV.begin(), sortedPV.end(),
+          [](const reco::Vertex& a, const reco::Vertex& b){
+              return a.z() < b.z();
+          });
+
+  for (auto it = sortedPV.begin(); it + 1 != sortedPV.end(); ++it){
+
+    hPVnVSPVnplus1 ->Fill(std::abs( (*it).z() - (*(it+1)).z() ));
+
+  }
+
+  std::cout << "Primary vertices reco: " << (PVertices.size()!=0) << std::endl;
+  std::vector<double> ptSums;
+
+  for( const auto& vertex : PVertices){
+    double pTsum = 0.;
+    
+    for( auto trackIter = vertex.tracks_begin(); trackIter != vertex.tracks_end(); ++trackIter ){
+      const reco::TrackBaseRef trackBaseRef = *trackIter;
+      pTsum += trackBaseRef->pt();
+      ptSums.push_back(pTsum);
+    }
+
+  
+
+    hpTsumPVs -> Fill( pTsum );
+    if(accepted) {
+      hpTsumPVs_HLT -> Fill( pTsum );
+      hZprofilePVs_HLT -> Fill( vertex.z() );
+    }
+    hZprofilePVs -> Fill( vertex.z() );
+
+    std::cout << vertex.position() << "   Number of tracks/tracks with weight>0.5:  "<< vertex.tracksSize() << "/"<< vertex.nTracks()
+              << "    tracks 4momenta:    " <<  vertex.p4()<< "    tracks pT:    " <<  vertex.p4().Pt() << "    inv mass: " << vertex.p4().M()
+              << "    sum of pT: " << pTsum << "  chi2: " << vertex.normalizedChi2() << "   is Valid: "<< vertex.isValid() << std::endl;
+    
+  }
+
+  if(!ptSums.empty()){
+    std::sort(ptSums.begin(), ptSums.end(), std::greater<double>());
+    hpTsum1stPV -> Fill( ptSums[0]);
+    if(accepted) hpTsum1stPV_HLT -> Fill( ptSums[0]);
+  }
+  
+  if( ptSums.size() > 1 ){
+
+   hpTsum2ndPV -> Fill( ptSums[1]);
+    if(accepted) hpTsum2ndPV_HLT -> Fill( ptSums[1]);
+    
+  }
+  std::cout << std::endl;
 
   ///////////////////////////////Trigger was fired
   BDecayAnalyzer bAnalyzer;
@@ -333,13 +435,7 @@ void PVdistance::analyze(
 
   //All muons, provided they are reconstructed
   hMuMu_vz_allReco->Fill (abs(matchedMuons[0]->vz() - matchedMuons[1]->vz()));
-  ////////////////// PV /////////////////
-  const std::vector<reco::Vertex> & PVertices = ev.get(thePVToken);  
 
-  std::cout << "Primary vertices reco: " << std::endl;
-  for( const auto& vertex : PVertices){
-    std::cout << vertex.position() << "  " << "Number of tracks"<< vertex.tracksSize() <<std::endl;
-  }
   /////////////////////////////Trigger was fired AND muons were matched AND photon was matched
   if( muonMatcher.isSuccessful() 
       && bAnalyzer.analyzeEvent(ev.id()) 

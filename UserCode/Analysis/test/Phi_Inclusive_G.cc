@@ -137,6 +137,18 @@ private:
   TH1D *hRecoPhotonFourMomentaMass;
   TH1D *hGenPhotonFourMomentaMass;
 
+
+  //Post Master - 1st task
+  TH1D *hPVnVSPVnplus1; 
+  TH1D *hpTsumPVs;
+  TH1D *hpTsum1stPV;
+  TH1D *hpTsum2ndPV;
+  TH1D *hpTsumPVs_HLT;
+  TH1D *hpTsum1stPV_HLT;
+  TH1D *hpTsum2ndPV_HLT;
+  TH1D *hZprofilePVs;
+  TH1D *hZprofilePVs_HLT;
+
 };
 
 //constructor
@@ -175,9 +187,9 @@ void Phi_Inclusive_G::beginJob()
   hKKGen_pT = new TH1D("hKKGen_pT", "K+K- gen; p_{T, gen} [GeV]; Events", 500, 0, 50);
   hKKReco_Eta_Pt = new TH2D("hKKReco_Eta_Pt", "K+K- reco; #eta; p_{T, reco}", 1000, -10., 10., 500, 0., 50.);
   hKKpT_recoVSgen = new TH2D("hKKpT_recoVSgen", "K+K- reco-gen; p_{T, reco}; p_{T, gen}", 500, 0, 50, 500, 0, 50);
-  hKK_deltaR_allReco = new TH1D("hKK_deltaR_allReco", "K+K- deltaR, all reconstructed particles; \\Delta R; Events", 100, 0, 0.5);
+  hKK_deltaR_allReco = new TH1D("hKK_deltaR_allReco", "K+K- deltaR, all reconstructed particles; \\Delta R; Events", 5000, 0, 0.5);
   hKK_deltaR = new TH1D("hKK_deltaR", "K+K- deltaR; \\Delta R; Events", 250, 0, 0.5);
-  hKK_vz = new TH1D("hKK_vz", "|\\Delta v_z|; Distance [cm]; Events", 500000, 0, 5);
+  hKK_vz = new TH1D("hKK_vz", "|\\Delta v_z|; Distance [cm]; Events", 50000, 0, 0.5);
   hKK_vz_allReco = new TH1D("hKK_vz_allReco", "|v_{\\mu^+, z}-v_{\\mu^-, z}|; Distance [cm]; #Events", 3000, 0.,0.3);
   
   hPhiG_deltaR = new TH1D("hPhiG_deltaR", "Phi-Gamma deltaR; \\Delta R; Events", 250, 0, 5.0);
@@ -188,11 +200,11 @@ void Phi_Inclusive_G::beginJob()
   hMuMu_vz_allReco = new TH1D("hMuMu_vz_allReco", "|v_{\\mu^+, z}-v_{\\mu^-, z}|; Distance [cm]; #Events", 500000, 0.,5.);
   */
 
-  hPCAz = new TH1D("hPCAz", "|PCA-PV|_{z}; Distance [cm]; #Events", 2000, 0., 1.);
-  hPCA = new TH1D("hPCA", "|PCA-PV|; Distance [cm]; #Events", 2000, 0., 1.);
+  hPCAz = new TH1D("hPCAz", "|PCA-PV|_{z}; Distance [cm]; #Events", 1000, 0., 0.5);
+  hPCA = new TH1D("hPCA", "|PCA-PV|; Distance [cm]; #Events", 1000, 0., 0.5);
   hPCA_T = new TH1D("hPCA_T", "|PCA-PV|_{T}; Distance [cm]; #Events", 2000, 0., 1.);
-  hPCAz_true = new TH1D("hPCAz_true", "|PCA-PV|_{z}; Distance [cm]; #Events", 2000, 0., 0.2);
-  hPCA_true = new TH1D("hPCA_true", "|PCA-PV|; Distance [cm]; #Events", 2000, 0., 0.2);
+  hPCAz_true = new TH1D("hPCAz_true", "|PCA-PV|_{z}; Distance [cm]; #Events", 1000, 0., 0.5);
+  hPCA_true = new TH1D("hPCA_true", "|PCA-PV|; Distance [cm]; #Events", 1000, 0., 0.5);
   hPCA_T_true = new TH1D("hPCA_T_true", "|PCA-PV|_{T}; Distance [cm]; #Events", 2000, 0., 0.2);
 
   h_pGT_pMM_angle = new TH1D("h_pGT_pMM_angle", "cos(p_{\\gamma,T}; p_{\\mu\\mu,T}); cos(\\alfa); Events", 1000, -1, 1);
@@ -203,13 +215,26 @@ void Phi_Inclusive_G::beginJob()
   
   hPhiMass = new TH1D("hPhiMass", "Reconstruction of #Phi ; M_{inv} [GeV]; Events", 3000 , 0.9, 1.2);
   hRecoKaons_RecoPhotonDir_GenPhotonMag = new TH1D("hRecoKaons_RecoPhotonDir_GenPhotonMag", 
-    "Reco muons, reco photon direction, gen photon magnitude; M_{inv} [GeV]; Events", 400, 3, 7 );
+    "Reco muons, reco photon direction, gen photon magnitude; M_{inv} [GeV]; Events", 600, 4, 7 );
   hRecoKaons_GenPhotonDir_RecoPhotonMag = new TH1D("hRecoKaons_GenPhotonDir_RecoPhotonMag", 
-    "Reco muons, gen photon direction, reco photon magnitude; M_{inv} [GeV]; Events", 400, 3, 7 );
+    "Reco muons, gen photon direction, reco photon magnitude; M_{inv} [GeV]; Events", 600, 4, 7 );
   hRecoPhotonFourMomentaMass = new TH1D("hRecoPhotonFourMomentaMass", 
-    "Invariant mass of reco muons and reco photon; M_{inv} [GeV]; Events", 400, 3, 7 );
+    "Invariant mass of reco muons and reco photon; M_{inv} [GeV]; Events", 600, 4, 7 );
   hGenPhotonFourMomentaMass = new TH1D("hGenPhotonFourMomentaMass", 
-    "Invariant mass of reco muons and gen photon; M_{inv} [GeV]; Events", 400, 3, 7 );
+    "Invariant mass of reco muons and gen photon; M_{inv} [GeV]; Events", 600, 4, 7 );
+  
+  //Post Master - 1st task
+  hPVnVSPVnplus1 = new TH1D("PVnVSPVnplus1", "Distance between PV_n and PV_(n+1); Distance [cm]; Events", 1000, 0., 0.5);
+  hpTsumPVs = new TH1D("pTsumPVs", "Sum of pT of tracks associated to PVs (no HLT); #Sum pT [GeV]; Events", 1000, 0., 500.);
+  hpTsum1stPV = new TH1D("pTsum1stPV", "Sum of pT of tracks associated to 1st PV (no HLT); #Sum pT [GeV]; Events", 1000, 0., 500.);
+  hpTsum2ndPV = new TH1D("pTsum2ndPV", "Sum of pT of tracks associated to 2nd PV (no HLT); #Sum pT [GeV]; Events", 1000, 0., 500.);
+  
+  hpTsumPVs_HLT = new TH1D("pTsumPVs_HLT", "Sum of pT of tracks associated to PVs (with HLT); #Sum pT [GeV]; Events", 1000, 0., 500.);
+  hpTsum1stPV_HLT = new TH1D("pTsum1stPV_HLT", "Sum of pT of tracks associated to 1st PV (with HLT); #Sum pT [GeV]; Events", 1000, 0., 500.);
+  hpTsum2ndPV_HLT = new TH1D("pTsum2ndPV_HLT", "Sum of pT of tracks associated to 2nd PV (with HLT); #Sum pT [GeV]; Events", 1000, 0., 500.);
+  
+  hZprofilePVs = new TH1D("ZprofilePVs", "Z profile of PVs (no HLT); Z [cm]; Events", 6000, -300., 300.);
+  hZprofilePVs_HLT = new TH1D("ZprofilePVs_HLT", "Z profile of PVs (with HLT); Z [cm]; Events", 6000, -300., 300.);
 
   cout << "HERE Phi_Inclusive_G::beginJob()" << endl;
 }
@@ -260,6 +285,17 @@ void Phi_Inclusive_G::endJob()
   hRecoKaons_GenPhotonDir_RecoPhotonMag->Write();
   hRecoPhotonFourMomentaMass->Write();
   hGenPhotonFourMomentaMass->Write();
+
+    //Post Master - 1st task
+  hPVnVSPVnplus1 -> Write();
+  hpTsumPVs -> Write();
+  hpTsum1stPV -> Write();
+  hpTsum2ndPV -> Write();
+  hpTsumPVs_HLT -> Write();
+  hpTsum1stPV_HLT -> Write();
+  hpTsum2ndPV_HLT -> Write();
+  hZprofilePVs -> Write();
+  hZprofilePVs_HLT -> Write();
   
   myRootFile.Close();
 
@@ -302,6 +338,17 @@ void Phi_Inclusive_G::endJob()
   delete hRecoKaons_GenPhotonDir_RecoPhotonMag;
   delete hRecoPhotonFourMomentaMass;
   delete hGenPhotonFourMomentaMass;
+
+  //Post Master - 1st task
+  delete hPVnVSPVnplus1; 
+  delete hpTsumPVs;
+  delete hpTsum1stPV;;
+  delete hpTsum2ndPV;
+  delete hpTsumPVs_HLT;;
+  delete hpTsum1stPV_HLT;;
+  delete hpTsum2ndPV_HLT;
+  delete hZprofilePVs;
+  delete hZprofilePVs_HLT;
   
   cout << "HERE Phi_Inclusive_G::endJob()" << endl;
 }
@@ -329,6 +376,60 @@ void Phi_Inclusive_G::analyze(
   //////Trigger 
   HLTdecision HLT(theTriggerResultsToken, ev, theConfig);
   bool accepted = HLT.checkTriggers(ev, true); //print = true
+
+    ////////////////// PV /////////////////
+  const std::vector<reco::Vertex> & PVertices = ev.get(thePVToken);  
+  std::cout << std::endl;
+
+  std::vector<reco::Vertex> sortedPV = PVertices;
+  std::sort(sortedPV.begin(), sortedPV.end(),
+          [](const reco::Vertex& a, const reco::Vertex& b){
+              return a.z() < b.z();
+          });
+
+  for (auto it = sortedPV.begin(); it + 1 != sortedPV.end(); ++it){
+
+    hPVnVSPVnplus1 ->Fill(std::abs( (*it).z() - (*(it+1)).z() ));
+
+  }
+
+  std::cout << "Primary vertices reco: " << std::endl;
+  std::vector<double> ptSums;
+
+  for( const auto& vertex : PVertices){
+    double pTsum = 0.;
+    for( auto trackIter = vertex.tracks_begin(); trackIter != vertex.tracks_end(); ++trackIter ){
+      const reco::TrackBaseRef trackBaseRef = *trackIter;
+      pTsum += trackBaseRef->pt();
+      ptSums.push_back(pTsum);
+    }
+
+  
+
+    hpTsumPVs -> Fill( pTsum );
+    if(accepted) {
+      hpTsumPVs_HLT -> Fill( pTsum );
+      hZprofilePVs_HLT -> Fill( vertex.z() );
+    }
+    hZprofilePVs -> Fill( vertex.z() );
+
+    std::cout << vertex.position() << "   Number of tracks/tracks with weight>0.5:  "<< vertex.tracksSize() << "/"<< vertex.nTracks()
+              << "    tracks 4momenta:    " <<  vertex.p4()<< "    tracks pT:    " <<  vertex.p4().Pt() 
+              << "sum of pT: " << pTsum <<std::endl;
+    
+  }
+  if(!ptSums.empty()){
+    std::sort(ptSums.begin(), ptSums.end(), std::greater<double>());
+    hpTsum1stPV -> Fill( ptSums[0]);
+  }
+  if(accepted) hpTsum1stPV_HLT -> Fill( ptSums[0]);
+  if( ptSums.size() > 1 ){
+
+    hpTsum2ndPV -> Fill( ptSums[1]);
+    if(accepted) hpTsum2ndPV_HLT -> Fill( ptSums[1]);
+    
+  }
+  std::cout << std::endl;
 
   /////B quarks history
   BDecayAnalyzer bAnalyzer;
